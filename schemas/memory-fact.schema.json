@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memory-guard.local/schemas/memory-fact.schema.json",
+  "title": "Memory Guard Memory Entry",
+  "description": "长期记忆中的一条记录：约束、偏好、事实、决策、经验或待解问题。",
+  "type": "object",
+  "required": ["id", "type", "text"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[CFPDLQG]-[0-9]{3,}$",
+      "description": "稳定编号。前缀含义：C=constraint，F=fact，P=preference，D=decision，L=lesson，Q=question，G=goal。"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["constraint", "preference", "fact", "decision", "lesson", "question", "goal"]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "default": "medium"
+    },
+    "source": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "来源消息 ID、文件名或链接。"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "superseded", "archived"],
+      "default": "active"
+    },
+    "superseded_by": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

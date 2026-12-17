@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memory-guard.local/schemas/task.schema.json",
+  "title": "Memory Guard Task",
+  "description": "一个任务条目。tasks.yaml 的 tasks 数组中每个元素应符合本 Schema。",
+  "type": "object",
+  "required": ["id", "title", "goal", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^T-[0-9]{3,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal": {
+      "type": "string",
+      "description": "要交付的结果。"
+    },
+    "acceptance": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "验收标准；怎样算完成。"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["todo", "doing", "blocked", "done", "dropped"]
+    },
+    "next": {
+      "type": ["string", "null"],
+      "description": "下一步的具体动作。"
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^T-[0-9]{3,}$"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "产物路径、链接或 ID。"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "来源消息 ID、文件或链接。"
+    }
+  },
+  "additionalProperties": true
+}

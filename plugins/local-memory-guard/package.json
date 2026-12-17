@@ -1,0 +1,51 @@
+{
+  "name": "local-memory-guard",
+  "version": "0.4.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "记忆防崩溃", "en": "Memory Guard" },
+    "icon": "note",
+    "wants": ["message"],
+    "contributes": {
+      "composer.strip": [
+        { "id": "memory-status", "icon": "note", "panel": "memory" }
+      ],
+      "panels": [
+        {
+          "id": "memory",
+          "title": "记忆",
+          "icon": "note",
+          "placement": ["session.tab", "features", "plugin"]
+        },
+        {
+          "id": "injections",
+          "title": "注入记录",
+          "icon": "history",
+          "placement": ["session.tab", "features", "plugin"]
+        }
+      ],
+      "composer.actions": [
+        { "id": "insert-memory", "label": "插入记忆包", "icon": "paste" },
+        { "id": "compact-context", "label": "压缩上下文", "icon": "summary" }
+      ],
+      "message.actions": [
+        { "id": "save-memory", "label": "存入记忆", "icon": "save" }
+      ],
+      "session.actions": [
+        { "id": "organize-memory", "label": "整理记忆", "icon": "note" }
+      ]
+    }
+  }
+}

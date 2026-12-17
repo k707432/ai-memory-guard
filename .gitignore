@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# environment / secrets
+.env
+.env.*
+*.key
+*.pem
+
+# local memory data (only templates and examples are tracked)
+/memory/
+*.local.md
+*.local.yaml
+
+# logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

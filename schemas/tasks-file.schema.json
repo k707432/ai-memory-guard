@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memory-guard.local/schemas/tasks-file.schema.json",
+  "title": "Memory Guard tasks.yaml",
+  "description": "tasks.yaml 的根结构。YAML 解析后的对象应符合本 Schema。",
+  "type": "object",
+  "required": ["version", "tasks"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "task.schema.json" }
+    }
+  },
+  "additionalProperties": false
+}

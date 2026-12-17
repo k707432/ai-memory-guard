@@ -1,0 +1,32 @@
+{
+  "name": "@local/memory-guard-engine",
+  "version": "0.4.0",
+  "description": "Runtime-context injection, retrieval, receipts and opt-in extraction for local Memory Guard files.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "scripts": {
+    "test": "node --test test/memory.test.mjs test/v04.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

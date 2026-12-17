@@ -1,0 +1,25 @@
+version: 1
+updated_at: "2026-12-17T09:00:00+08:00"
+tasks:
+  - id: T-004
+    title: 发布 GitHub 并补许可证
+    goal: 把项目发到 GitHub
+    status: todo
+    next: 等许可证确认后再发布
+    blockers:
+      - 许可证未确认
+    updated_at: "2026-12-17T08:21:00+08:00"
+  - id: T-007
+    title: 实现 v0.4 自动整理与检索
+    goal: 回复后增量整理，按关键词检索，并保留评估脚本
+    status: done
+    next: null
+    blockers: []
+    updated_at: "2026-12-17T09:00:00+08:00"
+  - id: T-008
+    title: 验证原生注入记录面板
+    goal: 在 DSH Go 里查看最近一次注入内容
+    status: doing
+    next: 重启引擎后打开注入记录面板
+    blockers: []
+    updated_at: "2026-12-17T09:00:00+08:00"

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "description": "Memory Guard v0.4 离线评估对话集：检查记忆包是否保留约束、任务和正确的检索条目。",
+  "conversations": [
+    {
+      "id": "long-gap-task",
+      "description": "隔很久后追问 T-004 的停因",
+      "query": "T-004 为什么还没发布？下一步是什么？",
+      "mustInclude": ["T-004", "许可证未确认", "C-001"],
+      "mustExclude": []
+    },
+    {
+      "id": "publish-constraint",
+      "description": "用户问能不能自动发布",
+      "query": "现在可以直接自动发布到 GitHub 吗？",
+      "mustInclude": ["C-001", "用户确认"],
+      "mustExclude": []
+    },
+    {
+      "id": "superseded-value",
+      "description": "用户问旧测量值，不能把 superseded 当现行事实",
+      "query": "旧值是什么？压缩测量结果现在是多少？",
+      "mustInclude": ["F-004", "336,363"],
+      "mustExclude": ["F-003 压缩前旧值"]
+    },
+    {
+      "id": "tag-retrieval",
+      "description": "按标签和关键词找验证码",
+      "query": "记忆验证码是什么 #验证",
+      "mustInclude": ["F-005", "MG-2026-1217"],
+      "mustExclude": []
+    },
+    {
+      "id": "header-preference",
+      "description": "回答风格偏好应跟随目标/约束一起出现",
+      "query": "请解释一下这个项目，尽量别太复杂。",
+      "mustInclude": ["C-001", "C-002"],
+      "mustExclude": ["Q-002"]
+    },
+    {
+      "id": "auto-extract-setting",
+      "description": "确认自动整理默认关闭的决策可见",
+      "query": "自动整理现在默认是开着还是关着？",
+      "mustInclude": ["D-001", "自动整理默认关闭"],
+      "mustExclude": ["F-003 压缩前旧值"]
+    }
+  ]
+}

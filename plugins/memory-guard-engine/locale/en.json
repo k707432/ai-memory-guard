@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory Guard Engine",
+    "description": "Automatically injects the local Memory Guard packet as runtime context before model turns. It only reads MEMORY.md and tasks.yaml and never extracts or rewrites memories. Toggle it in the DSH Go Memory panel. Agent presets that disable runtime context are not injected."
+  }
+}

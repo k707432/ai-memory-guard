@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memory-guard.local/schemas/tool.schema.json",
+  "title": "Memory Guard Tool Entry",
+  "description": "工具或产物索引的一条记录。不得包含密钥值。",
+  "type": "object",
+  "required": ["name", "location", "purpose"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "string",
+      "description": "路径、URL 或调用地址。"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "usage": {
+      "type": "string",
+      "description": "常用命令或调用方式。"
+    },
+    "inputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "permissions": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "last_used": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "secrets_ref": {
+      "type": "string",
+      "description": "只写密钥的名称/引用，例如 DEEPSEEK_API_KEY；不要写密钥值。"
+    }
+  },
+  "additionalProperties": true
+}

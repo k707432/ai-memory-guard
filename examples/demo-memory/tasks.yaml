@@ -1,0 +1,50 @@
+version: 1
+updated_at: "2026-12-17T08:00:00+08:00"
+tasks:
+  - id: T-001
+    title: 实现记忆面板
+    goal: 在 DSH Go 中显示任务、事实和工具索引
+    acceptance:
+      - 面板可打开
+      - 能显示三项内容
+      - 无操作时不修改文件
+    status: doing
+    next: 先画出面板的静态视图
+    blockers: []
+    depends_on: []
+    artifacts: []
+    created_at: "2026-12-17T07:40:00+08:00"
+    updated_at: "2026-12-17T08:00:00+08:00"
+    source: ["message-003"]
+
+  - id: T-002
+    title: 实现插入记忆包
+    goal: 把任务、约束、相关事实组装成 ≤2000 字的记忆包，放进输入框
+    acceptance:
+      - 不超过 2000 字
+      - 不自动发送
+      - 超长时按优先级截断并提示
+    status: todo
+    next: 写一个纯函数 buildMemoryPacket()
+    blockers: []
+    depends_on: ["T-001"]
+    artifacts: []
+    created_at: "2026-12-17T07:45:00+08:00"
+    updated_at: "2026-12-17T07:45:00+08:00"
+    source: ["message-004"]
+
+  - id: T-003
+    title: 引擎层自动抽取
+    goal: 每轮回复后自动抽取记忆增量
+    acceptance:
+      - 只在有变化时写文件
+      - 每条带来源
+    status: blocked
+    next: 确认目标版本的 Agent/Session API
+    blockers:
+      - 还没确认请求前/回复后的钩子接口
+    depends_on: ["T-001"]
+    artifacts: []
+    created_at: "2026-12-17T07:50:00+08:00"
+    updated_at: "2026-12-17T08:00:00+08:00"
+    source: ["message-005"]

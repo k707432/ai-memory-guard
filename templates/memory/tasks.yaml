@@ -1,0 +1,18 @@
+# 任务单：只记录当前/近期任务，不记录闲聊。
+# 字段含义见 schemas/task.schema.json
+version: 1
+updated_at: "YYYY-MM-DDTHH:MM:SS+08:00"
+tasks:
+  - id: T-001
+    title: （任务标题）
+    goal: （要交付什么）
+    acceptance:
+      - （怎么算完成）
+    status: todo            # todo | doing | blocked | done | dropped
+    next: （下一步具体动作）
+    blockers: []            # 卡点，没有就留空
+    depends_on: []          # 依赖的任务 id
+    artifacts: []           # 产物路径 / 链接 / ID
+    created_at: "YYYY-MM-DDTHH:MM:SS+08:00"
+    updated_at: "YYYY-MM-DDTHH:MM:SS+08:00"
+    source: []              # 来源消息 id

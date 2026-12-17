@@ -1,0 +1,3 @@
+- insert:
+    - id: memory-guard-engine
+      name: "@local/memory-guard-engine"
