@@ -2,7 +2,10 @@
 
 当前版本：**v0.4.0**  
 许可证：**MIT**（见仓库根目录 `LICENSE`）  
-状态：**本地发布准备完成，尚未上传到 GitHub**
+状态：**已发布到 GitHub**
+
+- 仓库：<https://github.com/k707432/ai-memory-guard>
+- 发布页：<https://github.com/k707432/ai-memory-guard/releases/tag/v0.4.0>
 
 ## 本版内容
 
@@ -46,11 +49,11 @@ node "$DSH_HOME/skills/dsh-go-plugin/kit/bin/check.mjs" \
 
 本机生成的包放在 `/sdcard/Download/DSH-Go/`，文件名以 `Memory-Guard-v0.4.0` 开头。
 
-## GitHub 发布（尚未执行）
+## GitHub 发布（已执行）
 
-1. 确认 GitHub 账号、仓库名和是否公开。
-2. 在仓库根目录初始化 Git，提交当前文件。
-3. 创建 `v0.4.0` 标签，推送仓库。
-4. 创建 GitHub Release，附上发布包和校验和。
+1. 已确认 GitHub 账号、仓库名和公开范围。
+2. 已在仓库根目录初始化 Git，提交当前文件。
+3. 已创建 `v0.4.0` 标签，推送仓库。
+4. 已创建 GitHub Release，附上发布包和校验和。
 
 上传和使用写操作前，需要用户逐项确认；不要自动执行。

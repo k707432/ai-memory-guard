@@ -55,7 +55,7 @@
 - [ ] 可复现的 benchmark
 - [x] 许可证：MIT
 - [x] 发布说明：`docs/RELEASE.md`
-- [ ] GitHub 发布
+- [x] GitHub 发布：<https://github.com/k707432/ai-memory-guard>
 
 ## 压缩放在哪里
 
