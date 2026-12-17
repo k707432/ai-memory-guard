@@ -1,0 +1,49 @@
+{
+  "name": "memory-guard-dsh",
+  "version": "0.1.0",
+  "description": "DSH desktop panel for viewing Memory Guard memories, importing/exporting, and managing snapshots.",
+  "license": "MIT",
+  "homepage": "https://github.com/k707432/ai-memory-guard/tree/main/plugins/memory-guard-dsh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k707432/ai-memory-guard.git",
+    "directory": "plugins/memory-guard-dsh"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "scripts",
+    "README.md",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "scripts": {
+    "test": "node --test test/web.test.mjs test/import.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

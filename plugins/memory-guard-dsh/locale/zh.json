@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory Guard 记忆",
+    "description": "在 DSH 桌面版的“记忆”面板里查看长期记忆、任务、注入记录和快照；支持导入/导出记忆包、初始化、清空和回滚。",
+    "detail": "docs/DETAIL.md"
+  }
+}

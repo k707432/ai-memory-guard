@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory Guard",
+    "description": "View long-term memories, tasks, injection records and snapshots in the DSH desktop Memory panel, with import/export, initialization, clearing and rollback.",
+    "detail": "docs/DETAIL.md"
+  }
+}
